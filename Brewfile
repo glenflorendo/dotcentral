@@ -1,4 +1,13 @@
 #	──────────────────────────────────────────────────
+#	HOMEBREW LOCAL TAP
+#	https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap
+#	──────────────────────────────────────────────────
+
+brew tap-new homebrew/local
+
+cask "homebrew/local/soundsource@5"
+
+#	──────────────────────────────────────────────────
 #	HOMEBREW FORMULAE
 #	https://formulae.brew.sh/
 #	──────────────────────────────────────────────────
@@ -94,7 +103,7 @@ cask "raycast"
 cask "rectangle"
 cask "rustdesk"
 cask "slack"
-cask "soundsource"
+# cask "soundsource"
 cask "spotify"
 cask "steam"
 cask "sublime-text"
