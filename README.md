@@ -166,6 +166,7 @@ The full bootstrap script can also be safely rerun when provisioning or repairin
 ├── .chezmoiscripts/
 ├── bootstrap.sh
 ├── Brewfile
+├── brew.sh
 ├── MACOS_SETUP.md
 ├── dot_config/
 ├── dot_local/bin/mac-audit
@@ -184,6 +185,7 @@ Some files belong to the repository but should not be copied into the home direc
 ```text
 bootstrap.sh
 Brewfile
+brew.sh
 MACOS_SETUP.md
 README.md
 macos.powerchestprofile
@@ -193,13 +195,13 @@ macos.powerchestprofile
 
 Packages and applications are declared in `Brewfile`.
 
-When the Brewfile changes, chezmoi runs:
+When `Brewfile` or `brew.sh` changes, chezmoi runs:
 
 ```bash
-brew bundle --file="$(chezmoi source-path)/Brewfile"
+bash "$(chezmoi source-path)/brew.sh" "$(chezmoi source-path)/Brewfile"
 ```
 
-through a `run_onchange` chezmoi script.
+through a `run_onchange` chezmoi script. The helper creates a local `homebrew/local` tap, installs a pinned SoundSource 5 cask into it, and then applies the Brewfile.
 
 Some packages require Rosetta 2 on Apple Silicon. The bootstrap installs Rosetta before chezmoi processes the Brewfile.
 

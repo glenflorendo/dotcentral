@@ -3,7 +3,7 @@
 #	https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap
 #	──────────────────────────────────────────────────
 
-brew tap-new homebrew/local
+tap "homebrew/local"
 
 cask "homebrew/local/soundsource@5"
 

@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # Brewfile hash: {{ include "Brewfile" | sha256sum }}
+# brew.sh hash: {{ include "brew.sh" | sha256sum }}
 
 set -euo pipefail
 
-brew bundle --file="{{ .chezmoi.sourceDir }}/Brewfile"
+bash "{{ .chezmoi.sourceDir }}/brew.sh" "{{ .chezmoi.sourceDir }}/Brewfile"
